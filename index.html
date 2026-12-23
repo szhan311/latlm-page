@@ -64,15 +64,20 @@
 <div><div class="label">Open weights</div><h2>Try LatLM-482M</h2>
 <p>Generate your own text with the pretrained checkpoint. The model uses 24 layers, six rows and an 8,192-token vocabulary. Review the custom code on the model page before running it.</p>
 <a class="cta" href="https://huggingface.co/Shawn86/LatLM-482M" target="_blank" rel="noopener">View on Hugging Face ↗</a></div>
-<div class="code"><button id="copy">Copy</button><pre><code>from transformers import AutoModel, AutoTokenizer
+<div class="code"><button id="copy">Copy</button><pre><code># pip install torch transformers safetensors
+import torch
+from transformers import AutoModel, AutoTokenizer
 
 repo = "Shawn86/LatLM-482M"
-tok = AutoTokenizer.from_pretrained(repo)
-model = AutoModel.from_pretrained(
+tok = AutoTokenizer.from_pretrained(
     repo, trust_remote_code=True
 )
+model = AutoModel.from_pretrained(
+    repo, trust_remote_code=True
+).to("cuda" if torch.cuda.is_available() else "cpu")
 print(model.generate_lines(tok, "The ocean",
-                           policy="defer"))</code></pre></div>
+                           policy="defer",
+                           temperature=0.65, seed=42))</code></pre></div>
 </section>
 <footer>
 <div class="resources">
@@ -81,7 +86,7 @@ print(model.generate_lines(tok, "The ocean",
 <a href="https://huggingface.co/Shawn86/LatLM-482M" target="_blank" rel="noopener">Hugging Face model</a>
 <a href="https://huggingface.co/spaces/Shawn86/LatLM-Demo" target="_blank" rel="noopener">Hugging Face Space</a>
 </div>
-<span>PyTorch · Transformers 4.57.3 · MIT</span></footer>
+<span>PyTorch · Transformers 4.57.3 / 5.5.0 · MIT</span></footer>
 </main>
 </body>
 </html>
