@@ -104,3 +104,7 @@ h2{font-size:24px}
 footer{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+footer,.resources{flex-wrap:wrap;gap:12px 20px}
+.resources{display:flex;font-weight:600;color:var(--blue)}
+@media(max-width:400px){nav a[href="#replay"]{display:none}}

@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap bar">
 <a href="./" class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#294de8" d="M1 3h30v7H1zm0 10h20v7H1zm0 10h10v7H1z"/><path fill="#e89d32" d="M24 13h7v7h-7z"/></svg>LatLM</a>
-<nav><a href="#replay">Replay</a><a href="#method">Method</a><a href="https://huggingface.co/Shawn86/LatLM-482M" class="model">Model weights ↗</a></nav>
+<nav><a href="#replay">Replay</a><a href="#method">Method</a><a href="https://github.com/szhan311/latlm" target="_blank" rel="noopener">GitHub ↗</a><a href="https://huggingface.co/Shawn86/LatLM-482M" target="_blank" rel="noopener" class="model">Model weights ↗</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -63,7 +63,7 @@
 <section class="use">
 <div><div class="label">Open weights</div><h2>Try LatLM-482M</h2>
 <p>Generate your own text with the pretrained checkpoint. The model uses 24 layers, six rows and an 8,192-token vocabulary. Review the custom code on the model page before running it.</p>
-<a class="cta" href="https://huggingface.co/Shawn86/LatLM-482M">View on Hugging Face ↗</a></div>
+<a class="cta" href="https://huggingface.co/Shawn86/LatLM-482M" target="_blank" rel="noopener">View on Hugging Face ↗</a></div>
 <div class="code"><button id="copy">Copy</button><pre><code>from transformers import AutoModel, AutoTokenizer
 
 repo = "Shawn86/LatLM-482M"
@@ -74,7 +74,14 @@ model = AutoModel.from_pretrained(
 print(model.generate_lines(tok, "The ocean",
                            policy="defer"))</code></pre></div>
 </section>
-<footer>LatLM-482M <span>PyTorch · Transformers 4.57.3 · MIT</span></footer>
+<footer>
+<div class="resources">
+<a href="https://szhan311.github.io/latlm-page/" target="_blank" rel="noopener">Project page</a>
+<a href="https://github.com/szhan311/latlm" target="_blank" rel="noopener">GitHub</a>
+<a href="https://huggingface.co/Shawn86/LatLM-482M" target="_blank" rel="noopener">Hugging Face model</a>
+<a href="https://huggingface.co/spaces/Shawn86/LatLM-Demo" target="_blank" rel="noopener">Hugging Face Space</a>
+</div>
+<span>PyTorch · Transformers 4.57.3 · MIT</span></footer>
 </main>
 </body>
 </html>
